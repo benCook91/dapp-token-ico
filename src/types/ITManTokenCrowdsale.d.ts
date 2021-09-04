@@ -23,6 +23,10 @@ import {
 interface ITManTokenCrowdsaleInterface extends ethers.utils.Interface {
   functions: {
     "buyTokens(address)": FunctionFragment;
+    "closingTime()": FunctionFragment;
+    "hasClosed()": FunctionFragment;
+    "isOpen()": FunctionFragment;
+    "openingTime()": FunctionFragment;
     "rate()": FunctionFragment;
     "remainingTokens()": FunctionFragment;
     "token()": FunctionFragment;
@@ -32,6 +36,16 @@ interface ITManTokenCrowdsaleInterface extends ethers.utils.Interface {
   };
 
   encodeFunctionData(functionFragment: "buyTokens", values: [string]): string;
+  encodeFunctionData(
+    functionFragment: "closingTime",
+    values?: undefined
+  ): string;
+  encodeFunctionData(functionFragment: "hasClosed", values?: undefined): string;
+  encodeFunctionData(functionFragment: "isOpen", values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: "openingTime",
+    values?: undefined
+  ): string;
   encodeFunctionData(functionFragment: "rate", values?: undefined): string;
   encodeFunctionData(
     functionFragment: "remainingTokens",
@@ -46,6 +60,16 @@ interface ITManTokenCrowdsaleInterface extends ethers.utils.Interface {
   encodeFunctionData(functionFragment: "weiRaised", values?: undefined): string;
 
   decodeFunctionResult(functionFragment: "buyTokens", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "closingTime",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "hasClosed", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "isOpen", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "openingTime",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "rate", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "remainingTokens",
@@ -60,9 +84,11 @@ interface ITManTokenCrowdsaleInterface extends ethers.utils.Interface {
   decodeFunctionResult(functionFragment: "weiRaised", data: BytesLike): Result;
 
   events: {
+    "TimedCrowdsaleExtended(uint256,uint256)": EventFragment;
     "TokensPurchased(address,address,uint256,uint256)": EventFragment;
   };
 
+  getEvent(nameOrSignatureOrTopic: "TimedCrowdsaleExtended"): EventFragment;
   getEvent(nameOrSignatureOrTopic: "TokensPurchased"): EventFragment;
 }
 
@@ -115,6 +141,14 @@ export class ITManTokenCrowdsale extends BaseContract {
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<ContractTransaction>;
 
+    closingTime(overrides?: CallOverrides): Promise<[BigNumber]>;
+
+    hasClosed(overrides?: CallOverrides): Promise<[boolean]>;
+
+    isOpen(overrides?: CallOverrides): Promise<[boolean]>;
+
+    openingTime(overrides?: CallOverrides): Promise<[BigNumber]>;
+
     rate(overrides?: CallOverrides): Promise<[BigNumber]>;
 
     remainingTokens(overrides?: CallOverrides): Promise<[BigNumber]>;
@@ -133,6 +167,14 @@ export class ITManTokenCrowdsale extends BaseContract {
     overrides?: PayableOverrides & { from?: string | Promise<string> }
   ): Promise<ContractTransaction>;
 
+  closingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
+  hasClosed(overrides?: CallOverrides): Promise<boolean>;
+
+  isOpen(overrides?: CallOverrides): Promise<boolean>;
+
+  openingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
   rate(overrides?: CallOverrides): Promise<BigNumber>;
 
   remainingTokens(overrides?: CallOverrides): Promise<BigNumber>;
@@ -148,6 +190,14 @@ export class ITManTokenCrowdsale extends BaseContract {
   callStatic: {
     buyTokens(beneficiary: string, overrides?: CallOverrides): Promise<void>;
 
+    closingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
+    hasClosed(overrides?: CallOverrides): Promise<boolean>;
+
+    isOpen(overrides?: CallOverrides): Promise<boolean>;
+
+    openingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
     rate(overrides?: CallOverrides): Promise<BigNumber>;
 
     remainingTokens(overrides?: CallOverrides): Promise<BigNumber>;
@@ -162,6 +212,14 @@ export class ITManTokenCrowdsale extends BaseContract {
   };
 
   filters: {
+    TimedCrowdsaleExtended(
+      prevClosingTime?: null,
+      newClosingTime?: null
+    ): TypedEventFilter<
+      [BigNumber, BigNumber],
+      { prevClosingTime: BigNumber; newClosingTime: BigNumber }
+    >;
+
     TokensPurchased(
       purchaser?: string | null,
       beneficiary?: string | null,
@@ -184,6 +242,14 @@ export class ITManTokenCrowdsale extends BaseContract {
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<BigNumber>;
 
+    closingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
+    hasClosed(overrides?: CallOverrides): Promise<BigNumber>;
+
+    isOpen(overrides?: CallOverrides): Promise<BigNumber>;
+
+    openingTime(overrides?: CallOverrides): Promise<BigNumber>;
+
     rate(overrides?: CallOverrides): Promise<BigNumber>;
 
     remainingTokens(overrides?: CallOverrides): Promise<BigNumber>;
@@ -202,6 +268,14 @@ export class ITManTokenCrowdsale extends BaseContract {
       beneficiary: string,
       overrides?: PayableOverrides & { from?: string | Promise<string> }
     ): Promise<PopulatedTransaction>;
+
+    closingTime(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    hasClosed(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    isOpen(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    openingTime(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
     rate(overrides?: CallOverrides): Promise<PopulatedTransaction>;
 
